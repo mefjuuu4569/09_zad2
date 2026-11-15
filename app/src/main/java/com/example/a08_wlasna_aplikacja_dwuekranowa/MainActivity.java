@@ -1,24 +1,78 @@
 package com.example.a08_wlasna_aplikacja_dwuekranowa;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.widget.ArrayAdapter;
+import android.widget.CheckBox;
+import android.widget.EditText;
+import android.widget.Spinner;
+import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowCompat;
-import androidx.core.view.WindowInsetsCompat;
+
+import com.google.android.material.snackbar.Snackbar;
 
 public class MainActivity extends AppCompatActivity {
+
+    private final ActivityResultLauncher<Intent> summaryLauncher = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(),
+            result -> {
+                if (result.getResultCode() == RESULT_OK && result.getData() != null) {
+                    String number = result.getData().getStringExtra(SummaryActivity.EXTRA_NUMBER);
+                    Snackbar.make(findViewById(R.id.main),
+                            getString(R.string.order_number, number),
+                            Snackbar.LENGTH_LONG).show();
+                }
+            });
+
+    private Spinner spSize;
+    private CheckBox cbCheese, cbMushroom, cbSalami;
+    private EditText etAddress;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_main);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
+
+        spSize = findViewById(R.id.spSize);
+        cbCheese = findViewById(R.id.cbCheese);
+        cbMushroom = findViewById(R.id.cbMushroom);
+        cbSalami = findViewById(R.id.cbSalami);
+        etAddress = findViewById(R.id.etAddress);
+
+        ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(
+                this, R.array.sizes, android.R.layout.simple_spinner_item);
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spSize.setAdapter(adapter);
+
+        findViewById(R.id.btnNext).setOnClickListener(v -> {
+            if (etAddress.getText().toString().trim().isEmpty()) {
+                Toast.makeText(this, "Podaj adres", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            openSummary();
         });
+    }
+
+    private void openSummary() {
+        StringBuilder toppings = new StringBuilder();
+        if (cbCheese.isChecked()) toppings.append("ser ");
+        if (cbMushroom.isChecked()) toppings.append("pieczarki ");
+        if (cbSalami.isChecked()) toppings.append("salami ");
+        if (toppings.length() == 0) toppings.append("brak");
+
+        int price = 20 + (spSize.getSelectedItemPosition() * 5);
+        if (cbCheese.isChecked()) price += 3;
+        if (cbMushroom.isChecked()) price += 4;
+        if (cbSalami.isChecked()) price += 5;
+
+        Intent intent = new Intent(this, SummaryActivity.class);
+        intent.putExtra(SummaryActivity.EXTRA_SIZE, spSize.getSelectedItem().toString());
+        intent.putExtra(SummaryActivity.EXTRA_TOPPINGS, toppings.toString().trim());
+        intent.putExtra(SummaryActivity.EXTRA_ADDRESS, etAddress.getText().toString().trim());
+        intent.putExtra(SummaryActivity.EXTRA_PRICE, price);
+        summaryLauncher.launch(intent);
     }
 }

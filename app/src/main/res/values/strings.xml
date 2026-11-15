@@ -1,3 +1,21 @@
 <resources>
-    <string name="app_name">08_wlasna_aplikacja_dwuekranowa</string>
+    <string name="app_name">Pizza</string>
+    <string name="header_order">Zamówienie pizzy</string>
+    <string name="label_size">Rozmiar</string>
+    <string name="label_toppings">Dodatki</string>
+    <string name="label_address">Adres dostawy</string>
+    <string name="btn_next">Dalej</string>
+    <string name="header_summary">Podsumowanie</string>
+    <string name="btn_confirm">Potwierdź</string>
+    <string name="btn_edit">Popraw</string>
+    <string name="btn_share">Udostępnij</string>
+    <string name="summary_format">Rozmiar: %1$s\nDodatki: %2$s\nAdres: %3$s\nCena: %4$d zł</string>
+    <string name="order_number">Zamówienie nr %1$s przyjęte</string>
+    <string name="share_via">Udostępnij przez</string>
+    <string name="error_no_app">Brak aplikacji</string>
+    <string-array name="sizes">
+        <item>Mała</item>
+        <item>Średnia</item>
+        <item>Duża</item>
+    </string-array>
 </resources>
