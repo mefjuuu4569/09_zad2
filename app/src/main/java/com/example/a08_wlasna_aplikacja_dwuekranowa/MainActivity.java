@@ -54,6 +54,10 @@ public class MainActivity extends AppCompatActivity {
             }
             openSummary();
         });
+
+        findViewById(R.id.btnAbout).setOnClickListener(v -> {
+            startActivity(new Intent(this, AboutActivity.class));
+        });
     }
 
     private void openSummary() {

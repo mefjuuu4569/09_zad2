@@ -18,4 +18,6 @@
         <item>Średnia</item>
         <item>Duża</item>
     </string-array>
+    <string name="btn_about">O aplikacji</string>
+    <string name="about_text">Aplikacja do zamawiania pizzy\nWersja 1.0\nLekcja: intencje i drugi ekran</string>
 </resources>
