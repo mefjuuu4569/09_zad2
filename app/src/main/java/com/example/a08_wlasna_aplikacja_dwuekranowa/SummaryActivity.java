@@ -3,10 +3,12 @@ package com.example.a08_wlasna_aplikacja_dwuekranowa;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.MenuItem;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
 
 import java.util.Random;
 
@@ -25,12 +27,29 @@ public class SummaryActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_summary);
 
+        Toolbar toolbar = findViewById(R.id.toolbar);
+        setSupportActionBar(toolbar);
+
+        setTitle("Podsumowanie");
+
+        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+
         tvSummary = findViewById(R.id.tvSummary);
         tvSummary.setText(buildSummary());
 
         findViewById(R.id.btnConfirm).setOnClickListener(v -> confirm());
         findViewById(R.id.btnEdit).setOnClickListener(v -> finish());
         findViewById(R.id.btnShare).setOnClickListener(v -> share());
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        if (item.getItemId() == android.R.id.home) {
+            finish();
+            return true;
+        }
+
+        return super.onOptionsItemSelected(item);
     }
 
     private String buildSummary() {
