@@ -2,6 +2,8 @@ package com.example.a08_wlasna_aplikacja_dwuekranowa;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.widget.ArrayAdapter;
 import android.widget.CheckBox;
 import android.widget.EditText;
@@ -63,6 +65,52 @@ public class MainActivity extends AppCompatActivity {
         findViewById(R.id.btnAbout).setOnClickListener(v -> {
             startActivity(new Intent(this, AboutActivity.class));
         });
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.main_menu, menu);
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        int id = item.getItemId();
+
+        if (id == R.id.action_clear) {
+            clearForm();
+            return true;
+        }
+
+        if (id == R.id.action_share) {
+            shareApp();
+            return true;
+        }
+
+        if (id == R.id.action_about) {
+            startActivity(new Intent(this, AboutActivity.class));
+            return true;
+        }
+
+        return super.onOptionsItemSelected(item);
+    }
+
+    private void clearForm() {
+        spSize.setSelection(0);
+        cbCheese.setChecked(false);
+        cbMushroom.setChecked(false);
+        cbSalami.setChecked(false);
+        etAddress.setText("");
+
+        Toast.makeText(this, "Formularz wyczyszczony", Toast.LENGTH_SHORT).show();
+    }
+
+    private void shareApp() {
+        Intent intent = new Intent(Intent.ACTION_SEND);
+        intent.setType("text/plain");
+        intent.putExtra(Intent.EXTRA_TEXT, "Zamów pyszną pizzę w naszej aplikacji!");
+
+        startActivity(Intent.createChooser(intent, "Udostępnij przez"));
     }
 
     private void openSummary() {
