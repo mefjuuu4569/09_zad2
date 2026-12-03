@@ -1,3 +1,4 @@
+
 package com.example.a08_wlasna_aplikacja_dwuekranowa;
 
 import android.content.ActivityNotFoundException;
@@ -30,7 +31,8 @@ public class SummaryActivity extends AppCompatActivity {
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
 
-        setTitle("Podsumowanie");
+        String rozmiar = getIntent().getStringExtra(EXTRA_SIZE);
+        setTitle(getString(R.string.title_order, rozmiar));
 
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
 
@@ -54,6 +56,7 @@ public class SummaryActivity extends AppCompatActivity {
 
     private String buildSummary() {
         Intent i = getIntent();
+
         return getString(R.string.summary_format,
                 i.getStringExtra(EXTRA_SIZE),
                 i.getStringExtra(EXTRA_TOPPINGS),
@@ -63,8 +66,10 @@ public class SummaryActivity extends AppCompatActivity {
 
     private void confirm() {
         String number = "P/" + (1000 + new Random().nextInt(9000));
+
         Intent result = new Intent();
         result.putExtra(EXTRA_NUMBER, number);
+
         setResult(RESULT_OK, result);
         finish();
     }
@@ -73,6 +78,7 @@ public class SummaryActivity extends AppCompatActivity {
         Intent intent = new Intent(Intent.ACTION_SEND);
         intent.setType("text/plain");
         intent.putExtra(Intent.EXTRA_TEXT, tvSummary.getText().toString());
+
         try {
             startActivity(Intent.createChooser(intent, getString(R.string.share_via)));
         } catch (ActivityNotFoundException e) {

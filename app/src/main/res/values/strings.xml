@@ -20,4 +20,12 @@
     </string-array>
     <string name="btn_about">O aplikacji</string>
     <string name="about_text">Aplikacja do zamawiania pizzy\nWersja 1.0\nLekcja: intencje i drugi ekran</string>
+
+    <string name="title_order">Zamówienie: %1$s</string>
+    <string name="title_about">O aplikacji</string>
+
+    <string name="action_share">Udostępnij</string>
+    <string name="action_clear">Wyczyść formularz</string>
+    <string name="action_about">O aplikacji</string>
+
 </resources>
